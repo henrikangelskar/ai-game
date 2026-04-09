@@ -14,8 +14,9 @@ export default function App() {
     if (window.__showFlash) {
       const pos = game.position;
       const dist = Math.abs(pos - 0.5);
-      if (dist <= 0.04) window.__showFlash('perfect');
-      else if (dist <= 0.1) window.__showFlash('good');
+      if (dist <= 0.03) window.__showFlash('perfect');
+      else if (dist <= 0.08) window.__showFlash('good');
+      else if (dist <= 0.18) window.__showFlash('ok');
       else window.__showFlash('miss');
     }
     game.strike();
@@ -56,13 +57,14 @@ export default function App() {
         onStart={game.startGame}
       />
 
-      <Feedback type={game.feedback} />
+      <Feedback feedback={game.feedback} />
 
       <SpeedIndicator
         speed={game.speed}
         baseSpeed={game.BASE_SPEED}
         maxSpeed={game.MAX_SPEED}
         round={game.round}
+        totalRounds={game.TOTAL_ROUNDS}
       />
 
       <div className="controls-hint">

@@ -5,10 +5,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   margin-bottom: 1rem;
   transition: all 0.2s ease;
 }
 
+.feedback .points {
+  font-size: 1.1rem;
+  opacity: 0.7;
+}
+
 .feedback.perfect { color: #6bcb77; }
 .feedback.good { color: #ffd93d; }
+.feedback.ok { color: #f0a868; }
 .feedback.miss { color: #ff6b6b; }

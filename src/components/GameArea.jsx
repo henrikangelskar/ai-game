@@ -27,6 +27,7 @@ export default function GameArea({ position, currentPlayer, started, onStrike, o
 
   return (
     <div className="game-area" ref={areaRef} onClick={handleClick}>
+      <div className="ok-zone" />
       <div className="good-zone" />
       <div className="perfect-zone" />
       <div className="target-zone" />

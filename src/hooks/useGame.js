@@ -1,12 +1,16 @@
 import { useRef, useState, useCallback, useEffect } from 'react';
 
-const WINNING_SCORE = 5;
-const BASE_SPEED = 2.5;
-const SPEED_INCREMENT_MISS = 0.4;
+const TOTAL_ROUNDS = 20;
+const BASE_SPEED = 1.4;
 const SPEED_INCREMENT_TIME = 0.02;
 const MAX_SPEED = 12;
-const PERFECT_THRESHOLD = 0.04;
-const GOOD_THRESHOLD = 0.1;
+const PERFECT_THRESHOLD = 0.03;
+const GOOD_THRESHOLD = 0.08;
+const OK_THRESHOLD = 0.18;
+
+const PERFECT_POINTS = 5;
+const GOOD_POINTS = 3;
+const OK_POINTS = 1;
 
 export function useGame() {
   const [scores, setScores] = useState([0, 0]);
@@ -80,29 +84,37 @@ export function useGame() {
 
     const distFromCenter = Math.abs(posRef.current - 0.5);
 
-    let newScores;
+    let points = 0;
+    let result;
     if (distFromCenter <= PERFECT_THRESHOLD) {
-      setFeedback('perfect');
-      newScores = [...scores];
-      newScores[currentPlayer - 1] += 1;
-      setScores(newScores);
-      speedRef.current = Math.max(speedRef.current - 0.3, BASE_SPEED);
-      setSpeed(speedRef.current);
+      result = 'perfect';
+      points = PERFECT_POINTS;
     } else if (distFromCenter <= GOOD_THRESHOLD) {
-      setFeedback('good');
-      newScores = [...scores];
-      newScores[currentPlayer - 1] += 1;
-      setScores(newScores);
+      result = 'good';
+      points = GOOD_POINTS;
+    } else if (distFromCenter <= OK_THRESHOLD) {
+      result = 'ok';
+      points = OK_POINTS;
     } else {
-      setFeedback('miss');
-      newScores = scores;
-      speedRef.current = Math.min(speedRef.current + SPEED_INCREMENT_MISS, MAX_SPEED);
-      setSpeed(speedRef.current);
+      result = 'miss';
+      points = 0;
     }
 
-    if (newScores[0] >= WINNING_SCORE || newScores[1] >= WINNING_SCORE) {
+    setFeedback({ type: result, points });
+
+    const newScores = [...scores];
+    newScores[currentPlayer - 1] += points;
+    setScores(newScores);
+
+    const newRound = round + 1;
+
+    if (round >= TOTAL_ROUNDS) {
       setTimeout(() => {
-        setWinner(newScores[0] >= WINNING_SCORE ? 1 : 2);
+        if (newScores[0] === newScores[1]) {
+          setWinner('tie');
+        } else {
+          setWinner(newScores[0] > newScores[1] ? 1 : 2);
+        }
       }, 600);
       return;
     }
@@ -111,11 +123,11 @@ export function useGame() {
     setTimeout(() => {
       const nextPlayer = currentPlayer === 1 ? 2 : 1;
       setCurrentPlayer(nextPlayer);
-      setRound((r) => r + 1);
+      setRound(newRound);
       setFeedback(null);
       startRound();
     }, 900);
-  }, [started, scores, currentPlayer, startRound]);
+  }, [started, scores, currentPlayer, round, startRound]);
 
   const resetGame = useCallback(() => {
     cancelAnimationFrame(frameRef.current);
@@ -152,6 +164,7 @@ export function useGame() {
     startGame,
     strike,
     resetGame,
+    TOTAL_ROUNDS,
     BASE_SPEED,
     MAX_SPEED,
   };

@@ -1,7 +1,7 @@
 .game-area {
   position: relative;
   width: 100%;
-  height: 350px;
+  height: 420px;
   background: rgba(255, 255, 255, 0.03);
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.06);
@@ -44,11 +44,24 @@
   right: 0;
   top: 50%;
   transform: translateY(-50%);
-  height: 40px;
+  height: 6%;
   background: rgba(107, 203, 119, 0.06);
   border-top: 1px dashed rgba(107, 203, 119, 0.15);
   border-bottom: 1px dashed rgba(107, 203, 119, 0.15);
   z-index: 1;
+}
+
+.ok-zone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 36%;
+  background: rgba(240, 168, 104, 0.03);
+  border-top: 1px dashed rgba(240, 168, 104, 0.08);
+  border-bottom: 1px dashed rgba(240, 168, 104, 0.08);
+  z-index: 0;
 }
 
 .good-zone {
@@ -57,7 +70,7 @@
   right: 0;
   top: 50%;
   transform: translateY(-50%);
-  height: 80px;
+  height: 16%;
   background: rgba(255, 217, 61, 0.04);
   border-top: 1px dashed rgba(255, 217, 61, 0.1);
   border-bottom: 1px dashed rgba(255, 217, 61, 0.1);
@@ -98,6 +111,7 @@
 
 .hit-flash.perfect-flash { background: radial-gradient(circle, rgba(107,203,119,0.3) 0%, transparent 70%); }
 .hit-flash.good-flash { background: radial-gradient(circle, rgba(255,217,61,0.2) 0%, transparent 70%); }
+.hit-flash.ok-flash { background: radial-gradient(circle, rgba(240,168,104,0.2) 0%, transparent 70%); }
 .hit-flash.miss-flash { background: radial-gradient(circle, rgba(255,107,107,0.2) 0%, transparent 70%); }
 
 @keyframes flash-out {
