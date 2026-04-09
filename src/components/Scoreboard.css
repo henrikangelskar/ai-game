@@ -1,0 +1,56 @@
+.scoreboard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+.player-score {
+  flex: 1;
+  padding: 1rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.player-score.p1 {
+  background: rgba(255, 107, 107, 0.1);
+  border: 2px solid rgba(255, 107, 107, 0.2);
+}
+
+.player-score.p2 {
+  background: rgba(77, 150, 255, 0.1);
+  border: 2px solid rgba(77, 150, 255, 0.2);
+}
+
+.player-score.active.p1 {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
+}
+
+.player-score.active.p2 {
+  border-color: #4d96ff;
+  box-shadow: 0 0 20px rgba(77, 150, 255, 0.3);
+}
+
+.player-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.7;
+  margin-bottom: 0.25rem;
+}
+
+.player-score.p1 .player-label { color: #ff6b6b; }
+.player-score.p2 .player-label { color: #4d96ff; }
+
+.score-value {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.vs {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #333;
+}

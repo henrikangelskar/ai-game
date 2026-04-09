@@ -1,0 +1,14 @@
+.feedback {
+  font-size: 1.5rem;
+  font-weight: 700;
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  transition: all 0.2s ease;
+}
+
+.feedback.perfect { color: #6bcb77; }
+.feedback.good { color: #ffd93d; }
+.feedback.miss { color: #ff6b6b; }
